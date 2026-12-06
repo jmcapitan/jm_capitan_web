@@ -817,16 +817,22 @@
           .join("");
       }
 
+      function selectCategory(cat) {
+        currentCategory = cat || "todos";
+        document.querySelectorAll("#category-tabs .tab-btn").forEach(b => {
+          b.classList.toggle("active", b.getAttribute("data-cat") === currentCategory);
+        });
+        showThumbnails = true;
+        renderVideos();
+      }
+
       const tabsEl = document.getElementById("category-tabs");
       if (tabsEl) {
         tabsEl.addEventListener("click", e => {
-          const btn = e.target.closest(".tab-btn");
+          const targetEl = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+          const btn = targetEl && targetEl.closest ? targetEl.closest(".tab-btn") : null;
           if (!btn) return;
-          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentCategory = btn.getAttribute("data-cat") || "todos";
-          showThumbnails = true;
-          renderVideos();
+          selectCategory(btn.getAttribute("data-cat") || "todos");
         });
       }
 
