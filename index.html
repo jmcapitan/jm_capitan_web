@@ -40,7 +40,6 @@
       text-decoration: none;
     }
 
-    /* CABECERA Y NAVEGACIÓN */
     header {
       border-bottom: 1px solid var(--border-subtle);
       background: rgba(9, 19, 31, 0.88);
@@ -90,7 +89,6 @@
       color: var(--accent-gold);
     }
 
-    /* HERO / PORTADA */
     .hero {
       max-width: 1200px;
       margin: 0 auto;
@@ -174,18 +172,6 @@
       background-color: var(--accent-gold-hover);
     }
 
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
-    }
-
-    /* VÍDEO DESTACADO */
     .featured-box {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -223,7 +209,6 @@
       border: 0;
     }
 
-    /* ACCESOS RÁPIDOS / ECOSISTEMA */
     .ecosystem {
       max-width: 1200px;
       margin: 1rem auto 2.5rem;
@@ -267,11 +252,10 @@
       color: var(--accent-cyan);
     }
 
-    /* SECCIÓN DE VÍDEOS POR TIPO DE BARCO */
     .videos-section {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 3.5rem;
+      padding: 2rem 1.5rem 2.5rem;
     }
 
     .section-header {
@@ -302,12 +286,11 @@
       border-color: var(--accent-gold);
     }
 
-    /* PESTAÑAS DE CLASES DE BARCO */
     .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.2rem;
     }
 
     .tab-btn {
@@ -339,7 +322,25 @@
       margin-left: 4px;
     }
 
-    /* GRID DE VÍDEOS */
+    .compact-summary {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .compact-summary strong {
+      color: var(--text-main);
+    }
+
     .video-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -422,13 +423,12 @@
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.3);
       color: var(--text-main);
-      padding: 1rem 1.2rem;
+      padding: 0.9rem 1.1rem;
       border-radius: 10px;
-      margin-bottom: 1.5rem;
-      font-size: 0.92rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
     }
 
-    /* SUSCRIPCIÓN POR EMAIL */
     .newsletter-section {
       max-width: 1200px;
       margin: 0 auto 4rem;
@@ -488,7 +488,6 @@
       gap: 0.5rem;
     }
 
-    /* FOOTER */
     footer {
       border-top: 1px solid var(--border-subtle);
       padding: 2rem 1.5rem;
@@ -506,7 +505,6 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR -->
   <header>
     <div class="nav-container">
       <a href="#" class="brand">⚓ jm_capitan <span>| World of Warships</span></a>
@@ -519,7 +517,6 @@
     </div>
   </header>
 
-  <!-- PORTADA PRINCIPAL -->
   <section class="hero">
     <div>
       <span class="badge">Comunidad Naval en Español</span>
@@ -534,7 +531,6 @@
       </div>
     </div>
 
-    <!-- VÍDEO DESTACADO -->
     <div class="featured-box">
       <div class="featured-label">
         <span>🎬 Vídeo Destacado</span>
@@ -546,7 +542,6 @@
     </div>
   </section>
 
-  <!-- TARJETAS DEL ECOSISTEMA -->
   <section class="ecosystem">
     <div class="eco-card">
       <div>
@@ -576,7 +571,6 @@
     </div>
   </section>
 
-  <!-- CATÁLOGO AUTOMÁTICO POR TIPO DE BARCO -->
   <section id="videos" class="videos-section">
     <div class="section-header">
       <div>
@@ -588,7 +582,6 @@
 
     <div id="api-status" class="status-banner" style="display:none;"></div>
 
-    <!-- PESTAÑAS -->
     <div class="tabs" id="category-tabs">
       <button class="tab-btn active" data-cat="todos">Todos <span class="tab-count" id="count-todos"></span></button>
       <button class="tab-btn" data-cat="destructores">Destructores (DD) <span class="tab-count" id="count-destructores"></span></button>
@@ -599,11 +592,14 @@
       <button class="tab-btn" data-cat="guias">Guías y Diccionario <span class="tab-count" id="count-guias"></span></button>
     </div>
 
-    <!-- REJILLA DE VÍDEOS (OCULTA HASTA FILTRAR O BUSCAR) -->
+    <div class="compact-summary" id="compact-summary">
+      <span><strong>Miniaturas ocultas al iniciar</strong> para mantener visible la parte inferior de la web.</span>
+      <span>Elige una clase o escribe en el buscador para ver los vídeos.</span>
+    </div>
+
     <div class="video-grid hidden-grid" id="video-grid"></div>
   </section>
 
-  <!-- AVISOS POR EMAIL -->
   <section id="avisos" class="newsletter-section">
     <div class="newsletter-box">
       <div>
@@ -613,7 +609,6 @@
         </p>
       </div>
 
-      <!-- Sustituye TU_CODIGO_FORMSPREE por el endpoint gratuito de formspree.io -->
       <form class="newsletter-form" action="https://formspree.io/f/TU_CODIGO_FORMSPREE" method="POST">
         <div class="form-row">
           <input type="email" name="email" placeholder="Tu correo electrónico..." required />
@@ -758,6 +753,7 @@
 
     async function loadVideos() {
       const statusEl = document.getElementById("api-status");
+      const summaryEl = document.getElementById("compact-summary");
 
       if (!YOUTUBE_API_KEY) {
         allVideos = FALLBACK_VIDEOS.map(v => ({
@@ -774,7 +770,8 @@
           `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${CHANNEL_ID}&key=${YOUTUBE_API_KEY}`
         );
         const chData = await chRes.json();
-        const uploadsId = chData.items[0].contentDetails.relatedPlaylists.uploads;
+        const uploadsId = chData?.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+        if (!uploadsId) throw new Error("No se encontró la lista de subidas.");
 
         let fetched = [];
         let nextPageToken = "";
@@ -789,14 +786,14 @@
 
           for (const item of data.items) {
             const sn = item.snippet;
-            const vidId = sn.resourceId.videoId;
+            const vidId = sn.resourceId?.videoId;
             if (!vidId || sn.title === "Private video" || sn.title === "Deleted video") continue;
 
             fetched.push({
               id: vidId,
               title: sn.title,
               description: sn.description || "",
-              date: sn.publishedAt.slice(0, 10),
+              date: (sn.publishedAt || "").slice(0, 10),
               thumb: sn.thumbnails?.high?.url || sn.thumbnails?.medium?.url || "",
               category: classifyVideo(sn.title, sn.description || "")
             });
@@ -811,16 +808,24 @@
         if (allVideos.length > 0) {
           document.getElementById("featured-iframe").src = `https://www.youtube.com/embed/${allVideos[0].id}`;
           document.getElementById("featured-date").textContent = `Publicado: ${allVideos[0].date}`;
+          summaryEl.innerHTML = `
+            <span><strong>${allVideos.length} vídeos cargados</strong> del historial del canal (miniaturas ocultas al iniciar).</span>
+            <span>Pulsa cualquier clase o escribe un barco para mostrar las miniaturas.</span>
+          `;
         }
 
-        statusEl.style.display = "block";
-        statusEl.innerHTML = `⚓ Historial cargado (${allVideos.length} vídeos). Pulsa una clase de barco o escribe en el buscador para mostrar las miniaturas.`;
-
+        statusEl.style.display = "none";
         updateCounts();
         renderVideos();
       } catch (err) {
         statusEl.style.display = "block";
-        statusEl.textContent = "No se pudieron cargar los vídeos de YouTube. Revisa que tu API Key sea válida.";
+        statusEl.textContent = "No se pudo cargar todo el historial de YouTube en este momento. Mostrando catálogo de respaldo.";
+        allVideos = FALLBACK_VIDEOS.map(v => ({
+          ...v,
+          category: classifyVideo(v.title, v.description)
+        }));
+        updateCounts();
+        renderVideos();
       }
     }
 
@@ -835,13 +840,16 @@
 
     function renderVideos() {
       const grid = document.getElementById("video-grid");
+      const summaryEl = document.getElementById("compact-summary");
 
       if (!showThumbnails) {
         grid.classList.add("hidden-grid");
         grid.innerHTML = "";
+        summaryEl.style.display = "flex";
         return;
       }
 
+      summaryEl.style.display = "none";
       grid.classList.remove("hidden-grid");
 
       const filtered = allVideos.filter(v => {
