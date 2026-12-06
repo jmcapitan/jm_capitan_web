@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jm_capitan | World of Warships en Español</title>
+  <meta name="description" content="Canal oficial de jm_capitan sobre World of Warships. Análisis de barcos, partidas comentadas, diccionario naval y directos en Twitch." />
+  <style>
+    :root {
+      --bg-dark: #09131f;
+      --bg-card: #102033;
+      --bg-card-hover: #162b44;
+      --accent-gold: #e0a938;
+      --accent-gold-hover: #f3bd4f;
+      --accent-cyan: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --danger-yt: #ef4444;
+      --twitch-purple: #9146ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at top center, #132942 0%, #09131f 65%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* CABECERA Y NAVEGACIÓN */
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(9, 19, 31, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--accent-gold);
+    }
+
+    .brand span {
+      color: var(--text-main);
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* HERO / PORTADA */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(224, 169, 56, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(224, 169, 56, 0.35);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 strong {
+      color: var(--accent-gold);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.6rem;
+      max-width: 600px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-yt {
+      background-color: var(--danger-yt);
+      color: #fff;
+    }
+
+    .btn-twitch {
+      background-color: var(--twitch-purple);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background-color: var(--accent-gold);
+      color: #09131f;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--accent-gold-hover);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* VÍDEO DESTACADO */
+    .featured-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .featured-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ACCESOS RÁPIDOS / ECOSISTEMA */
+    .ecosystem {
+      max-width: 1200px;
+      margin: 1rem auto 2.5rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .eco-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .eco-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-3px);
+    }
+
+    .eco-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--accent-gold);
+    }
+
+    .eco-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .eco-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    /* SECCIÓN DE VÍDEOS POR TIPO DE BARCO */
+    .videos-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+    }
+
+    .search-box {
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      min-width: 260px;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    /* PESTAÑAS DE CLASES DE BARCO */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      border-color: var(--accent-cyan);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-gold);
+      color: #09131f;
+      border-color: var(--accent-gold);
+    }
+
+    .tab-count {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      margin-left: 4px;
+    }
+
+    /* GRID DE VÍDEOS */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-cyan);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #050b12;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ship-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(9, 19, 31, 0.88);
+      color: var(--accent-gold);
+      border: 1px solid rgba(224, 169, 56, 0.4);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .video-info {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .video-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .video-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .status-banner {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--text-main);
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      font-size: 0.92rem;
+    }
+
+    /* SUSCRIPCIÓN POR EMAIL */
+    .newsletter-section {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .newsletter-box {
+      background: linear-gradient(135deg, #132942 0%, #0d1d30 100%);
+      border: 1px solid rgba(224, 169, 56, 0.35);
+      border-radius: 16px;
+      padding: 2.2rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .newsletter-box h2 {
+      font-size: 1.6rem;
+      color: var(--accent-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .newsletter-box p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .form-row input[type="email"] {
+      flex: 1;
+      min-width: 210px;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .privacy-check {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .newsletter-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">⚓ jm_capitan <span>| World of Warships</span></a>
+      <nav class="nav-links">
+        <a href="#videos">Vídeos por Barco</a>
+        <a href="https://jmcapitan.github.io/El-diccionario-jm-capitan/" target="_blank" rel="noopener">Diccionario WoWS</a>
+        <a href="#avisos">Avisos por E-mail</a>
+        <a href="https://www.twitch.tv/jm_capitan" target="_blank" rel="noopener" style="color: #b98aff;">Twitch</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PORTADA PRINCIPAL -->
+  <section class="hero">
+    <div>
+      <span class="badge">Comunidad Naval en Español</span>
+      <h1>Domina los mares con <strong>jm_capitan</strong></h1>
+      <p>
+        Análisis a fondo de barcos, tácticas de batalla, partidas comentadas y herramientas prácticas para disfrutar de <strong>World of Warships</strong> desde el primer día.
+      </p>
+      <div class="cta-group">
+        <a href="https://www.youtube.com/@jm_capitan?sub_confirmation=1" target="_blank" rel="noopener" class="btn btn-yt">▶ Suscríbete en YouTube</a>
+        <a href="https://www.twitch.tv/jm_capitan" target="_blank" rel="noopener" class="btn btn-twitch">📡 Directos en Twitch</a>
+        <a href="https://jmcapitan.github.io/El-diccionario-jm-capitan/" target="_blank" rel="noopener" class="btn btn-gold">📖 Diccionario WoWS</a>
+      </div>
+    </div>
+
+    <!-- VÍDEO DESTACADO -->
+    <div class="featured-box">
+      <div class="featured-label">
+        <span>🎬 Vídeo Destacado</span>
+        <span id="featured-date">jm_capitan</span>
+      </div>
+      <div class="video-wrapper">
+        <iframe id="featured-iframe" src="https://www.youtube.com/embed/FHZ_H42dWpk" title="Vídeo destacado de jm_capitan" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARJETAS DEL ECOSISTEMA -->
+  <section class="ecosystem">
+    <div class="eco-card">
+      <div>
+        <h3>📖 El Diccionario de jm_capitan</h3>
+        <p>Consulta al instante más de 180 términos del juego traducidos y explicados en español para no perderte en batalla.</p>
+      </div>
+      <a href="https://jmcapitan.github.io/El-diccionario-jm-capitan/" target="_blank" rel="noopener" class="eco-link">Abrir diccionario interactivo →</a>
+    </div>
+
+    <div class="eco-card">
+      <div>
+        <h3>🎁 Regalos de Inicio en WoWS</h3>
+        <p>¿Empiezas a jugar o vuelves tras un tiempo? Consigue barcos, días de cuenta premium y recompensas especiales desde el canal.</p>
+      </div>
+      <a href="https://www.youtube.com/@jm_capitan" target="_blank" rel="noopener" class="eco-link">Ver enlaces de regalo en el canal →</a>
+    </div>
+
+    <div class="eco-card">
+      <div>
+        <h3>⭐ Miembros y Apoyo al Canal</h3>
+        <p>Únete a la tripulación con ventajas exclusivas en YouTube o apoya directamente la creación de nuevos análisis.</p>
+      </div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="https://www.youtube.com/channel/UCsOr-2CobIBNVVhlcLXAiJw/join" target="_blank" rel="noopener" class="eco-link">Hacerse miembro →</a>
+        <a href="https://paypal.me/jmserichol?country.x=ES&locale.x=es_ES" target="_blank" rel="noopener" class="eco-link" style="color: var(--accent-gold);">Apoyo PayPal →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO AUTOMÁTICO POR TIPO DE BARCO -->
+  <section id="videos" class="videos-section">
+    <div class="section-header">
+      <div>
+        <h2>Flota de Vídeos por Clase</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Clasificación automática de los análisis y partidas del canal.</p>
+      </div>
+      <input type="search" id="search-input" class="search-box" placeholder="Buscar barco (ej. Yamato, Cayuga, DD...)" />
+    </div>
+
+    <div id="api-status" class="status-banner" style="display:none;"></div>
+
+    <!-- PESTAÑAS -->
+    <div class="tabs" id="category-tabs">
+      <button class="tab-btn active" data-cat="todos">Todos <span class="tab-count" id="count-todos"></span></button>
+      <button class="tab-btn" data-cat="destructores">Destructores (DD) <span class="tab-count" id="count-destructores"></span></button>
+      <button class="tab-btn" data-cat="cruceros">Cruceros (CA/CL) <span class="tab-count" id="count-cruceros"></span></button>
+      <button class="tab-btn" data-cat="acorazados">Acorazados (BB) <span class="tab-count" id="count-acorazados"></span></button>
+      <button class="tab-btn" data-cat="portaaviones">Portaaviones (CV) <span class="tab-count" id="count-portaaviones"></span></button>
+      <button class="tab-btn" data-cat="submarinos">Submarinos (SS) <span class="tab-count" id="count-submarinos"></span></button>
+      <button class="tab-btn" data-cat="guias">Guías y Diccionario <span class="tab-count" id="count-guias"></span></button>
+    </div>
+
+    <!-- REJILLA DE VÍDEOS -->
+    <div class="video-grid" id="video-grid"></div>
+  </section>
+
+  <!-- AVISOS POR EMAIL -->
+  <section id="avisos" class="newsletter-section">
+    <div class="newsletter-box">
+      <div>
+        <h2>📬 Recibe avisos en tu correo</h2>
+        <p>
+          ¿No quieres depender del algoritmo de YouTube? Déjame tu correo y te avisaré cuando publique nuevos análisis de barcos, guías o directos especiales en Twitch. Sin spam.
+        </p>
+      </div>
+
+      <!-- Sustituye TU_CODIGO_FORMSPREE por el endpoint gratuito de formspree.io -->
+      <form class="newsletter-form" action="https://formspree.io/f/TU_CODIGO_FORMSPREE" method="POST">
+        <div class="form-row">
+          <input type="email" name="email" placeholder="Tu correo electrónico..." required />
+          <button type="submit" class="btn btn-gold">Avisadme</button>
+        </div>
+        <label class="privacy-check">
+          <input type="checkbox" required style="margin-top:3px;" />
+          <span>Acepto recibir avisos ocasionales sobre nuevos vídeos y directos de jm_capitan.</span>
+        </label>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>jm_capitan</strong> — Contenido no oficial de World of Warships creado por y para la comunidad.</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE YOUTUBE
+    // 1. El Channel ID de jm_capitan ya está puesto: UCsOr-2CobIBNVVhlcLXAiJw
+    // 2. Pega tu API Key gratuita de YouTube Data API v3 debajo para cargar TODO tu historial.
+    //    Mientras esté vacía, la web mostrará vídeos de muestra reales de tu canal.
+    // =========================================================================
+    const YOUTUBE_API_KEY = ""; // <-- PEGA AQUÍ TU API KEY DE GOOGLE CLOUD
+    const CHANNEL_ID = "UCsOr-2CobIBNVVhlcLXAiJw";
+    const MAX_VIDEOS = 100; // Puedes subirlo hasta 200 o más
+
+    // Vídeos iniciales de respaldo (se sustituyen automáticamente al poner la API Key)
+    const FALLBACK_VIDEOS = [
+      {
+        id: "9I76slMOanM",
+        title: "¡UN GIGANTE JAPONÉS QUE IMPONE RESPETO! ARTILLERÍA Y TORPEDOS EN ACCIÓN | WORLD OF WARSHIPS",
+        description: "Análisis completo de acorazado japonés con gran artillería y torpedos.",
+        date: "2026-12-02",
+        thumb: "https://i.ytimg.com/vi/9I76slMOanM/hqdefault.jpg"
+      },
+      {
+        id: "FHZ_H42dWpk",
+        title: "WORLD OF WARSHIPS: ¿ES ESTA LA MEJOR BESTIA JAPONESA?",
+        description: "Probamos a fondo este acorazado japonés en batalla aleatoria.",
+        date: "2026-12-01",
+        thumb: "https://i.ytimg.com/vi/FHZ_H42dWpk/hqdefault.jpg"
+      },
+      {
+        id: "KhfqmvyR9CM",
+        title: "¿QUÉ SIGNIFICA ESTO EN WORLD OF WARSHIPS? | EL DICCIONARIO DE JM_CAPITAN",
+        description: "Guía y diccionario de términos esenciales de World of Warships.",
+        date: "2026-10-07",
+        thumb: "https://i.ytimg.com/vi/KhfqmvyR9CM/hqdefault.jpg"
+      },
+      {
+        id: "0vMzQ7-lI_o",
+        title: "¡CAYUGA! El REY del HUMO: torpedos y artillería en equilibrio",
+        description: "Partida y análisis del destructor Cayuga con humo, torpedos y buena artillería.",
+        date: "2026-09-24",
+        thumb: "https://i.ytimg.com/vi/0vMzQ7-lI_o/hqdefault.jpg"
+      },
+      {
+        id: "M1QAUgMv2tI",
+        title: "¡Los Destructores Europeos Como Nunca te los Habían Explicado! En Solo 5 Minutos",
+        description: "Guía rápida de la rama de destructores europeos en World of Warships.",
+        date: "2025-11-03",
+        thumb: "https://i.ytimg.com/vi/M1QAUgMv2tI/hqdefault.jpg"
+      }
+    ];
+
+    // =========================================================================
+    // MOTOR DE CLASIFICACIÓN AUTOMÁTICA POR TIPO DE BARCO
+    // =========================================================================
+    const KEYWORDS = {
+      destructores: [
+        "destructor", "destructores", "\\bdd\\b", "torpedero", "shimakaze", "gearing",
+        "harugumo", "halland", "daring", "kleber", "marceau", "fletcher", "benson",
+        "kagero", "yugumo", "kitakaze", "asashio", "cossack", "kidd", "z-52", "z-23",
+        "elbing", "delny", "grozovoi", "khaba", "gdansk", "cayuga", "vampire", "smaland",
+        "ragnar", "hayate", "minekaze", "kamikaze", "fubuki", "akatsuki", "shiratsuyu"
+      ],
+      cruceros: [
+        "crucero", "cruceros", "\\bca\\b", "\\bcl\\b", "des moines", "worcester",
+        "petropavlovsk", "moskva", "stalingrad", "nevsky", "hindenburg", "mainz",
+        "prinz eugen", "hipper", "rooon", "zao", "yoshino", "azuma", "atago",
+        "ibuki", "mogami", "myoko", "minotaur", "neptune", "edinburgh", "fiji",
+        "belfast", "plymouth", "brindisi", "venezia", "napoli", "henri iv", "marseille",
+        "colbert", "bayeux", "alaska", "puerto rico", "salem", "cleveland", "helena",
+        "atlanta", "san martin", "castilla", "cerberus", "brisbane", "jinan", "smolensk"
+      ],
+      acorazados: [
+        "acorazado", "acorazados", "\\bbb\\b", "yamato", "musashi", "shikishima",
+        "satsuma", "izumo", "amagi", "nagato", "fuso", "kongo", "montana", "ohio",
+        "vermont", "iowa", "missouri", "north carolina", "massachusetts", "alabama",
+        "georgia", "wisconsin", "bismarck", "tirpitz", "kurfurst", "preussen",
+        "schlieffen", "pommern", "brandenburg", "mecklenburg", "conqueror",
+        "thunderer", "st vincent", "vanguard", "warspite", "hood", "nelson",
+        "republique", "bourgogne", "jean bart", "richelieu", "alsace", "patrie",
+        "kremlin", "slava", "lenin", "vladivostok", "colombo", "lauria", "libertad"
+      ],
+      portaaviones: [
+        "portaaviones", "portaviones", "\\bcv\\b", "hakuryu", "midway", "audacious",
+        "richthofen", "nakhimov", "malta", "essex", "enterprise", "kaga", "saipan",
+        "graf zeppelin", "chkalov", "indomitable", "lexington", "shokaku", "yorktown",
+        "eagle", "united states", "sekiryu", "escuadrones"
+      ],
+      submarinos: [
+        "submarino", "submarinos", "\\bss\\b", "u-2501", "u-4501", "u-69", "u-190",
+        "balao", "gato", "salmon", "cachalot", "thrasher", "alliance", "sturdy",
+        "undine", "i-56", "s-189", "k-1", "inmersión", "sonar", "ping"
+      ],
+      guias: [
+        "diccionario", "guía", "guia", "consejos", "tutorial", "comandante",
+        "habilidades", "mejoras", "configuración", "qué significa", "que significa",
+        "principiantes", "trucos", "actualización", "parche", "astillero", "regalos"
+      ]
+    };
+
+    const CATEGORY_LABELS = {
+      destructores: "Destructor (DD)",
+      cruceros: "Crucero (CA/CL)",
+      acorazados: "Acorazado (BB)",
+      portaaviones: "Portaaviones (CV)",
+      submarinos: "Submarino (SS)",
+      guias: "Guía / Diccionario",
+      otros: "Partida / Naval"
+    };
+
+    function classifyVideo(title, description) {
+      const text = `${title} ${description}`.toLowerCase();
+      for (const [category, words] of Object.entries(KEYWORDS)) {
+        for (const word of words) {
+          const regex = word.startsWith("\\b")
+            ? new RegExp(word, "i")
+            : new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i");
+          if (regex.test(text)) {
+            return category;
+          }
+        }
+      }
+      return "otros";
+    }
+
+    let allVideos = [];
+    let currentCategory = "todos";
+    let searchQuery = "";
+
+    async function loadVideos() {
+      const statusEl = document.getElementById("api-status");
+
+      if (!YOUTUBE_API_KEY) {
+        statusEl.style.display = "block";
+        statusEl.innerHTML =
+          "⚓ <strong>Modo vista previa activo:</strong> Estás viendo una muestra de tus vídeos reales. Cuando pegues tu clave gratuita de YouTube en <code>YOUTUBE_API_KEY</code>, esta sección cargará y clasificará automáticamente todo el catálogo de <strong>@jm_capitan</strong>.";
+        allVideos = FALLBACK_VIDEOS.map(v => ({
+          ...v,
+          category: classifyVideo(v.title, v.description)
+        }));
+        updateCounts();
+        renderVideos();
+        return;
+      }
+
+      try {
+        // 1. Obtener la lista de subidas (uploads) del canal
+        const chRes = await fetch(
+          `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${CHANNEL_ID}&key=${YOUTUBE_API_KEY}`
+        );
+        const chData = await chRes.json();
+        const uploadsId = chData.items[0].contentDetails.relatedPlaylists.uploads;
+
+        // 2. Paginar para traer hasta MAX_VIDEOS
+        let fetched = [];
+        let nextPageToken = "";
+
+        while (fetched.length < MAX_VIDEOS) {
+          const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${uploadsId}&maxResults=50&pageToken=${nextPageToken}&key=${YOUTUBE_API_KEY}`;
+          const res = await fetch(url);
+          const data = await res.json();
+
+          if (!data.items) break;
+
+          for (const item of data.items) {
+            const sn = item.snippet;
+            const vidId = sn.resourceId.videoId;
+            fetched.push({
+              id: vidId,
+              title: sn.title,
+              description: sn.description || "",
+              date: sn.publishedAt.slice(0, 10),
+              thumb: sn.thumbnails?.high?.url || sn.thumbnails?.medium?.url || "",
+              category: classifyVideo(sn.title, sn.description || "")
+            });
+          }
+
+          if (!data.nextPageToken || fetched.length >= MAX_VIDEOS) break;
+          nextPageToken = data.nextPageToken;
+        }
+
+        allVideos = fetched;
+
+        // Actualizar vídeo destacado con el último publicado
+        if (allVideos.length > 0) {
+          document.getElementById("featured-iframe").src = `https://www.youtube.com/embed/${allVideos[0].id}`;
+          document.getElementById("featured-date").textContent = `Publicado: ${allVideos[0].date}`;
+        }
+
+        updateCounts();
+        renderVideos();
+      } catch (err) {
+        statusEl.style.display = "block";
+        statusEl.textContent = "No se pudieron cargar los vídeos de YouTube. Revisa que tu API Key sea válida.";
+      }
+    }
+
+    function updateCounts() {
+      document.getElementById("count-todos").textContent = `(${allVideos.length})`;
+      const cats = ["destructores", "cruceros", "acorazados", "portaaviones", "submarinos", "guias"];
+      cats.forEach(cat => {
+        const count = allVideos.filter(v => v.category === cat).length;
+        document.getElementById(`count-${cat}`).textContent = `(${count})`;
+      });
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById("video-grid");
+      const filtered = allVideos.filter(v => {
+        const matchesCat = currentCategory === "todos" || v.category === currentCategory;
+        const matchesSearch =
+          !searchQuery ||
+          v.title.toLowerCase().includes(searchQuery) ||
+          v.description.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">No se han encontrado vídeos con ese filtro o búsqueda.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          v => `
+        <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" class="video-card">
+          <div class="thumb-wrap">
+            <img src="${v.thumb}" alt="${v.title.replace(/"/g, "&quot;")}" loading="lazy" />
+            <span class="ship-tag">${CATEGORY_LABELS[v.category] || "World of Warships"}</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">${v.title}</h3>
+            <div class="video-meta">
+              <span>📅 ${v.date}</span>
+              <span style="color: var(--accent-gold); font-weight:700;">Ver en YouTube →</span>
+            </div>
+          </div>
+        </a>
+      `
+        )
+        .join("");
+    }
+
+    // Eventos de pestañas y buscador
+    document.getElementById("category-tabs").addEventListener("click", e => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCategory = btn.dataset.cat;
+      renderVideos();
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderVideos();
+    });
+
+    loadVideos();
+  </script>
+</body>
+</html>
