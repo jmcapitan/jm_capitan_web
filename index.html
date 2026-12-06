@@ -577,7 +577,10 @@
         <h2>Flota de Vídeos por Clase</h2>
         <p style="color: var(--text-muted); font-size: 0.95rem;">Clasificación basada en tus listas de reproducción de YouTube.</p>
       </div>
-      <input type="search" id="search-input" class="search-box" placeholder="Buscar barco (ej. Yamato, Cayuga, Rodina...)" oninput="window.buscarBarco(this.value)" />
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+        <input type="search" id="search-input" class="search-box" placeholder="Buscar barco (ej. Yamato, Cayuga, Rodina...)" oninput="window.buscarBarco(this.value)" onsearch="window.buscarBarco(this.value)" />
+        <button type="button" class="tab-btn" onclick="window.limpiarFiltros()">Limpiar / Ocultar</button>
+      </div>
     </div>
 
     <div id="api-status" class="status-banner" style="display:none;"></div>
@@ -822,7 +825,7 @@
       grid.innerHTML = filtered.map(v => `
         <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" class="video-card">
           <div class="thumb-wrap">
-           <img src="${v.thumb}" alt="${String(v.title).replace(/"/g, "&quot;")}" loading="lazy" />
+            <img src="${v.thumb}" alt="${String(v.title).replace(/"/g, """)}" loading="lazy" />
             <span class="ship-tag">${CATEGORY_LABELS[v.category] || "World of Warships"}</span>
           </div>
           <div class="video-info">
@@ -848,8 +851,24 @@
     window.buscarBarco = function (val) {
       searchQuery = normStr(val).trim();
       if (searchQuery.length > 0) {
+        currentCategory = "todos";
+        document.querySelectorAll("#category-tabs .tab-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-cat") === "todos");
+        });
         showThumbnails = true;
       }
+      renderVideos();
+    };
+
+    window.limpiarFiltros = function () {
+      const input = document.getElementById("search-input");
+      if (input) input.value = "";
+      searchQuery = "";
+      currentCategory = "todos";
+      document.querySelectorAll("#category-tabs .tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-cat") === "todos");
+      });
+      showThumbnails = false;
       renderVideos();
     };
 
