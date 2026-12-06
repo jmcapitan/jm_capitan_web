@@ -825,7 +825,7 @@
       grid.innerHTML = filtered.map(v => `
         <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" class="video-card">
           <div class="thumb-wrap">
-            <img src="${v.thumb}" alt="${String(v.title).replace(/"/g, """)}" loading="lazy" />
+            <img src="${v.thumb}" alt="${String(v.title).replace(/"/g, "&quot;")}" loading="lazy" />
             <span class="ship-tag">${CATEGORY_LABELS[v.category] || "World of Warships"}</span>
           </div>
           <div class="video-info">
