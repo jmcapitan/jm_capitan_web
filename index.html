@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>jm_capitan | World of Warships en Español</title>
+  <title>jm_capitan | World of Warships en Español</title>
   <link rel="icon" type="image/png" href="logo-jm.png">
- <meta name="description" content="Canal oficial de jm_capitan sobre World of Warships. Análisis de barcos, partidas comentadas, diccionario naval y directos en Twitch." />
-   <style>
-     :root {
+  <meta name="description" content="Canal oficial de jm_capitan sobre World of Warships. Análisis de barcos, partidas comentadas, diccionario naval y directos en Twitch." />
+  <style>
+    :root {
       --bg-card: #102033;
       --bg-card-hover: #162b44;
       --accent-gold: #e0a938;
@@ -557,10 +557,10 @@
   <section class="ecosystem">
     <div class="eco-card">
       <div>
-        <h3>📖 El Diccionario de jm_capitan</h3>
-        <p>Consulta al instante más de 180 términos del juego traducidos y explicados en español para no perderte en batalla.</p>
+        <h3>☕ Apoyo al Canal</h3>
+        <p>Si te sirven los análisis, guías y herramientas de la web, puedes apoyar directamente la creación de nuevo contenido para la comunidad.</p>
       </div>
-      <a href="https://jmcapitan.github.io/El-diccionario-jm-capitan/" target="_blank" rel="noopener" class="eco-link">Abrir diccionario interactivo →</a>
+      <a href="https://paypal.me/jmserichol?country.x=ES&locale.x=es_ES" target="_blank" rel="noopener" class="eco-link" style="color: var(--accent-gold);">Apoyar vía PayPal →</a>
     </div>
 
     <div class="eco-card">
@@ -568,18 +568,15 @@
         <h3>🎁 Regalos de Inicio en WoWS</h3>
         <p>¿Empiezas a jugar o vuelves tras un tiempo? Consigue barcos, días de cuenta premium y recompensas especiales desde el canal.</p>
       </div>
-     <a href="https://warships.net/_jm_capitan" target="_blank" rel="noopener" class="eco-link">Ver enlaces de regalo en el canal →</a>
+      <a href="https://warships.net/_jm_capitan" target="_blank" rel="noopener" class="eco-link">Ver enlaces de regalo en el canal →</a>
     </div>
 
     <div class="eco-card">
       <div>
-        <h3>⭐ Miembros y Apoyo al Canal</h3>
-        <p>Únete a la tripulación con ventajas exclusivas en YouTube o apoya directamente la creación de nuevos análisis.</p>
+        <h3>⭐ Miembros del Canal</h3>
+        <p>Únete a la tripulación en YouTube para disfrutar de insignias, emojis personalizados y ventajas exclusivas en cada directo y vídeo.</p>
       </div>
-      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-        <a href="https://www.youtube.com/channel/UCsOr-2CobIBNVVhlcLXAiJw/join" target="_blank" rel="noopener" class="eco-link">Hacerse miembro →</a>
-        <a href="https://paypal.me/jmserichol?country.x=ES&locale.x=es_ES" target="_blank" rel="noopener" class="eco-link" style="color: var(--accent-gold);">Apoyo PayPal →</a>
-      </div>
+      <a href="https://www.youtube.com/channel/UCsOr-2CobIBNVVhlcLXAiJw/join" target="_blank" rel="noopener" class="eco-link">Hacerse miembro en YouTube →</a>
     </div>
   </section>
 
@@ -837,7 +834,7 @@
       grid.innerHTML = filtered.map(v => `
         <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" class="video-card">
           <div class="thumb-wrap">
-            <img src="${v.thumb}" alt="${String(v.title).replace(/"/g, "&quot;")}" loading="lazy" />
+            <img src="${v.thumb}" alt="${String(v.title).replace(/"/g, """)}" loading="lazy" />
             <span class="ship-tag">${CATEGORY_LABELS[v.category] || "World of Warships"}</span>
           </div>
           <div class="video-info">
