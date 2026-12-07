@@ -8,6 +8,7 @@
   <meta name="description" content="Canal oficial de jm_capitan sobre World of Warships. Análisis de barcos, partidas comentadas, diccionario naval y directos en Twitch." />
   <style>
     :root {
+      --bg-dark: #09131f;
       --bg-card: #102033;
       --bg-card-hover: #162b44;
       --accent-gold: #e0a938;
@@ -1021,6 +1022,8 @@
           renderVideos();
         }
       } catch (err) {
+        updateCounts();
+        renderVideos();
         if (statusEl) {
           statusEl.style.display = "block";
           statusEl.textContent = "Aviso al cargar el historial completo desde YouTube; puedes usar los filtros con el catálogo disponible.";
