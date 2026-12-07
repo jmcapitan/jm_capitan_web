@@ -9,8 +9,8 @@
   <style>
     :root {
       --bg-dark: #06101d;
-      --bg-card: rgba(8, 25, 48, 0.86);
-      --bg-card-hover: rgba(13, 38, 70, 0.94);
+      --bg-card: rgba(8, 25, 48, 0.88);
+      --bg-card-hover: rgba(13, 38, 70, 0.95);
       --accent-gold: #f5b82e;
       --accent-gold-hover: #ffd056;
       --accent-cyan: #38bdf8;
@@ -36,14 +36,9 @@
       font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
       background-color: var(--bg-dark);
       background-image:
-        linear-gradient(180deg, rgba(5, 16, 32, 0.72) 0%, rgba(7, 23, 45, 0.78) 45%, rgba(4, 13, 27, 0.92) 100%),
-        url('fondo-naval.jpg'),
-        radial-gradient(circle at 20% 15%, rgba(30, 96, 168, 0.55) 0%, transparent 50%),
-        radial-gradient(circle at 85% 20%, rgba(14, 65, 125, 0.6) 0%, transparent 55%),
+        radial-gradient(circle at 20% 15%, rgba(30, 96, 168, 0.5) 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(14, 65, 125, 0.55) 0%, transparent 55%),
         linear-gradient(180deg, #0b2444 0%, #071930 55%, #040e1c 100%);
-      background-size: cover, cover, auto, auto, cover;
-      background-position: center, center top, center, center, center;
-      background-attachment: fixed;
       color: var(--text-main);
       line-height: 1.6;
       min-height: 100vh;
@@ -561,10 +556,6 @@
 
       .cta-group {
         grid-template-columns: 1fr;
-      }
-
-      body {
-        background-attachment: scroll;
       }
     }
   </style>
