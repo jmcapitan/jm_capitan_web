@@ -8,19 +8,22 @@
   <meta name="description" content="Canal oficial de jm_capitan sobre World of Warships. Análisis de barcos, partidas comentadas, diccionario naval y directos en Twitch." />
   <style>
     :root {
-      --bg-dark: #09131f;
-      --bg-card: #102033;
-      --bg-card-hover: #162b44;
-      --accent-gold: #e0a938;
-      --accent-gold-hover: #f3bd4f;
+      --bg-dark: #06101d;
+      --bg-card: rgba(8, 25, 48, 0.86);
+      --bg-card-hover: rgba(13, 38, 70, 0.94);
+      --accent-gold: #f5b82e;
+      --accent-gold-hover: #ffd056;
       --accent-cyan: #38bdf8;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border-subtle: rgba(148, 163, 184, 0.18);
-      --danger-yt: #ef4444;
-      --twitch-purple: #9146ff;
-      --discord-blurple: #5865f2;
-      --discord-blurple-hover: #4752c4;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-subtle: rgba(56, 189, 248, 0.28);
+      --border-gold: rgba(245, 184, 46, 0.48);
+      --danger-yt: #dc2626;
+      --danger-yt-hover: #b91c1c;
+      --twitch-purple: #8b3dff;
+      --twitch-purple-hover: #7325e8;
+      --discord-blurple: #2563eb;
+      --discord-blurple-hover: #1d4ed8;
     }
 
     * {
@@ -32,7 +35,15 @@
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
       background-color: var(--bg-dark);
-      background-image: radial-gradient(circle at top center, #132942 0%, #09131f 65%);
+      background-image:
+        linear-gradient(180deg, rgba(5, 16, 32, 0.72) 0%, rgba(7, 23, 45, 0.78) 45%, rgba(4, 13, 27, 0.92) 100%),
+        url('fondo-naval.jpg'),
+        radial-gradient(circle at 20% 15%, rgba(30, 96, 168, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(14, 65, 125, 0.6) 0%, transparent 55%),
+        linear-gradient(180deg, #0b2444 0%, #071930 55%, #040e1c 100%);
+      background-size: cover, cover, auto, auto, cover;
+      background-position: center, center top, center, center, center;
+      background-attachment: fixed;
       color: var(--text-main);
       line-height: 1.6;
       min-height: 100vh;
@@ -44,18 +55,19 @@
     }
 
     header {
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(9, 19, 31, 0.88);
+      border-bottom: 2px solid rgba(245, 184, 46, 0.55);
+      background: linear-gradient(90deg, rgba(4, 15, 31, 0.95) 0%, rgba(9, 31, 61, 0.95) 50%, rgba(4, 15, 31, 0.95) 100%);
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
       z-index: 100;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -67,25 +79,28 @@
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
       color: var(--accent-gold);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
     }
 
     .brand span {
       color: var(--text-main);
-      font-weight: 400;
+      font-weight: 500;
       font-size: 0.95rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.25);
+      padding-left: 0.65rem;
     }
 
     .nav-links {
       display: flex;
-      gap: 1.2rem;
+      gap: 1.35rem;
       align-items: center;
       flex-wrap: wrap;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .nav-links a:hover {
@@ -93,114 +108,127 @@
     }
 
     .hero {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 2rem;
+      padding: 2.6rem 1.5rem 1.8rem;
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: 1.15fr 1fr;
       gap: 2rem;
       align-items: center;
     }
 
     .badge {
-      display: inline-block;
-      background: rgba(224, 169, 56, 0.15);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(180deg, rgba(45, 34, 10, 0.92) 0%, rgba(24, 18, 5, 0.95) 100%);
       color: var(--accent-gold);
-      border: 1px solid rgba(224, 169, 56, 0.35);
-      padding: 0.3rem 0.8rem;
+      border: 1px solid var(--accent-gold);
+      padding: 0.32rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       margin-bottom: 1rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4vw, 2.9rem);
-      line-height: 1.15;
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      line-height: 1.12;
       margin-bottom: 1rem;
+      font-weight: 900;
+      font-style: italic;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
     }
 
     .hero h1 strong {
       color: var(--accent-gold);
+      font-size: 1.08em;
     }
 
     .hero p {
-      color: var(--text-muted);
+      color: var(--text-main);
       font-size: 1.05rem;
       margin-bottom: 1.6rem;
       max-width: 600px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
     }
 
     .cta-group {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(210px, max-content));
       gap: 0.85rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.3rem;
-      border-radius: 8px;
-      font-weight: 700;
+      justify-content: flex-start;
+      gap: 0.55rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 9px;
+      font-weight: 800;
       font-size: 0.95rem;
-      transition: transform 0.15s ease, background-color 0.2s ease;
+      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
       cursor: pointer;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .btn:hover {
       transform: translateY(-2px);
+      filter: brightness(1.07);
     }
 
     .btn-yt {
-      background-color: var(--danger-yt);
+      background: linear-gradient(180deg, #ef4444 0%, var(--danger-yt) 100%);
       color: #fff;
     }
 
     .btn-twitch {
-      background-color: var(--twitch-purple);
+      background: linear-gradient(180deg, #a855f7 0%, var(--twitch-purple) 100%);
       color: #fff;
     }
 
     .btn-gold {
-      background-color: var(--accent-gold);
-      color: #09131f;
+      background: linear-gradient(180deg, #ffd15c 0%, #e09f1f 100%);
+      color: #071324;
+      border-color: rgba(255, 232, 163, 0.65);
     }
 
     .btn-gold:hover {
-      background-color: var(--accent-gold-hover);
+      background: linear-gradient(180deg, #ffe082 0%, var(--accent-gold-hover) 100%);
     }
 
     .btn-discord {
-      background-color: var(--discord-blurple);
+      background: linear-gradient(180deg, #3b82f6 0%, var(--discord-blurple) 100%);
       color: #fff;
     }
 
     .btn-discord:hover {
-      background-color: var(--discord-blurple-hover);
+      background: linear-gradient(180deg, #60a5fa 0%, var(--discord-blurple-hover) 100%);
     }
 
     .featured-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 1rem;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(180deg, rgba(13, 39, 74, 0.92) 0%, rgba(6, 20, 40, 0.95) 100%);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: 15px;
+      padding: 0.95rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(56, 189, 248, 0.14);
     }
 
     .featured-label {
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      color: var(--accent-cyan);
-      font-weight: 700;
-      margin-bottom: 0.6rem;
+      color: var(--accent-gold);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
 
     .video-wrapper {
@@ -208,8 +236,9 @@
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
-      border-radius: 8px;
+      border-radius: 9px;
       background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .video-wrapper iframe {
@@ -222,52 +251,59 @@
     }
 
     .ecosystem {
-      max-width: 1200px;
-      margin: 1rem auto 2.5rem;
+      max-width: 1220px;
+      margin: 1rem auto 2.2rem;
       padding: 0 1.5rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.35rem;
     }
 
     .eco-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 1.3rem;
+      background: linear-gradient(180deg, rgba(14, 42, 79, 0.9) 0%, rgba(6, 20, 40, 0.94) 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .eco-card:hover {
-      border-color: var(--accent-gold);
+      border-color: var(--accent-gold-hover);
       transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.6), 0 0 18px rgba(245, 184, 46, 0.2);
     }
 
     .eco-card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.4rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
       color: var(--accent-gold);
     }
 
     .eco-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      margin-bottom: 1.05rem;
     }
 
     .eco-link {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .eco-link:hover {
+      text-decoration: underline;
     }
 
     .videos-section {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 2.5rem;
+      padding: 1.8rem 1.5rem 2.4rem;
     }
 
     .section-header {
@@ -276,18 +312,24 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
+      background: rgba(6, 19, 38, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
     }
 
     .section-header h2 {
-      font-size: 1.75rem;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text-main);
     }
 
     .search-box {
       padding: 0.65rem 1rem;
       border-radius: 8px;
       border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
+      background: rgba(5, 16, 33, 0.92);
       color: var(--text-main);
       font-size: 0.95rem;
       min-width: 260px;
@@ -306,8 +348,8 @@
     }
 
     .tab-btn {
-      background: var(--bg-card);
-      color: var(--text-muted);
+      background: rgba(8, 25, 48, 0.9);
+      color: var(--text-main);
       border: 1px solid var(--border-subtle);
       padding: 0.6rem 1.1rem;
       border-radius: 8px;
@@ -318,27 +360,28 @@
     }
 
     .tab-btn:hover {
-      color: var(--text-main);
-      border-color: var(--accent-cyan);
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
     }
 
     .tab-btn.active {
-      background: var(--accent-gold);
-      color: #09131f;
+      background: linear-gradient(180deg, #ffd15c 0%, #e09f1f 100%);
+      color: #071324;
       border-color: var(--accent-gold);
+      font-weight: 800;
     }
 
     .tab-count {
       font-size: 0.78rem;
-      opacity: 0.85;
+      opacity: 0.9;
       margin-left: 4px;
     }
 
     .compact-summary {
-      background: var(--bg-card);
+      background: rgba(7, 23, 45, 0.88);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 1rem 1.25rem;
+      padding: 0.95rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -375,7 +418,7 @@
 
     .video-card:hover {
       transform: translateY(-4px);
-      border-color: var(--accent-cyan);
+      border-color: var(--accent-gold);
     }
 
     .thumb-wrap {
@@ -395,9 +438,9 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(9, 19, 31, 0.88);
+      background: rgba(6, 17, 34, 0.9);
       color: var(--accent-gold);
-      border: 1px solid rgba(224, 169, 56, 0.4);
+      border: 1px solid rgba(245, 184, 46, 0.5);
       padding: 0.2rem 0.6rem;
       border-radius: 6px;
       font-size: 0.75rem;
@@ -432,8 +475,8 @@
     }
 
     .status-banner {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
       color: var(--text-main);
       padding: 0.9rem 1.1rem;
       border-radius: 10px;
@@ -442,30 +485,32 @@
     }
 
     .newsletter-section {
-      max-width: 1200px;
-      margin: 0 auto 4rem;
+      max-width: 1220px;
+      margin: 0 auto 3.5rem;
       padding: 0 1.5rem;
     }
 
     .newsletter-box {
-      background: linear-gradient(135deg, #132942 0%, #0d1d30 100%);
-      border: 1px solid rgba(224, 169, 56, 0.35);
+      background: linear-gradient(135deg, rgba(16, 46, 86, 0.94) 0%, rgba(7, 22, 43, 0.96) 100%);
+      border: 1.5px solid var(--accent-gold);
       border-radius: 16px;
-      padding: 2.2rem;
+      padding: 2.1rem;
       display: grid;
       grid-template-columns: 1.2fr 1fr;
       gap: 2rem;
       align-items: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
     }
 
     .newsletter-box h2 {
       font-size: 1.6rem;
+      font-weight: 800;
       color: var(--accent-gold);
       margin-bottom: 0.5rem;
     }
 
     .newsletter-box p {
-      color: var(--text-muted);
+      color: var(--text-main);
       font-size: 0.96rem;
     }
 
@@ -477,7 +522,7 @@
 
     .form-row {
       display: flex;
-      gap: 0.6rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
@@ -487,13 +532,13 @@
       padding: 0.8rem 1rem;
       border-radius: 8px;
       border: 1px solid var(--border-subtle);
-      background: var(--bg-dark);
+      background: rgba(5, 15, 30, 0.95);
       color: var(--text-main);
       font-size: 0.95rem;
     }
 
     .privacy-check {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       display: flex;
       align-items: flex-start;
@@ -502,7 +547,8 @@
 
     footer {
       border-top: 1px solid var(--border-subtle);
-      padding: 2rem 1.5rem;
+      background: rgba(4, 13, 27, 0.9);
+      padding: 1.8rem 1.5rem;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.88rem;
@@ -512,6 +558,14 @@
       .hero, .newsletter-box {
         grid-template-columns: 1fr;
       }
+
+      .cta-group {
+        grid-template-columns: 1fr;
+      }
+
+      body {
+        background-attachment: scroll;
+      }
     }
   </style>
 </head>
@@ -519,19 +573,19 @@
 
   <header>
     <div class="nav-container">
-      <a href="#" class="brand">⚓ jm_capitan <span>| World of Warships</span></a>
+      <a href="#" class="brand">⚓ jm_capitan <span>World of Warships</span></a>
       <nav class="nav-links">
         <a href="#videos">Vídeos por Barco</a>
         <a href="https://jmcapitan.github.io/El-diccionario-jm-capitan/" target="_blank" rel="noopener">Diccionario WoWS</a>
         <a href="#avisos">Avisos por E-mail</a>
-        <a href="https://www.twitch.tv/jm_capitan" target="_blank" rel="noopener" style="color: #b98aff;">Twitch</a>
+        <a href="https://www.twitch.tv/jm_capitan" target="_blank" rel="noopener" style="color: #c084fc;">Twitch</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
     <div>
-      <span class="badge">Comunidad Naval en Español</span>
+      <span class="badge">★ Comunidad Naval en Español</span>
       <h1>Domina los mares con <strong>jm_capitan</strong></h1>
       <p>
         Análisis a fondo de barcos, tácticas de batalla, partidas comentadas y herramientas prácticas para disfrutar de <strong>World of Warships</strong> desde el primer día.
@@ -561,7 +615,7 @@
         <h3>☕ Apoyo al Canal</h3>
         <p>Si te sirven los análisis, guías y herramientas de la web, puedes apoyar directamente la creación de nuevo contenido para la comunidad.</p>
       </div>
-      <a href="https://paypal.me/jmserichol?country.x=ES&locale.x=es_ES" target="_blank" rel="noopener" class="eco-link" style="color: var(--accent-gold);">Apoyar vía PayPal →</a>
+      <a href="https://paypal.me/jmserichol?country.x=ES&locale.x=es_ES" target="_blank" rel="noopener" class="eco-link">Apoyar vía PayPal →</a>
     </div>
 
     <div class="eco-card">
@@ -622,7 +676,7 @@
         </p>
       </div>
 
-     <form class="newsletter-form" action="https://script.google.com/macros/s/AKfycbziJQD0w1iEdTJaerrQ9m7ve1o0AZC_cCxj30QmiPewB3bSRkofuwu34aDE54vyddY/exec" method="POST">
+      <form class="newsletter-form" action="https://script.google.com/macros/s/AKfycbziJQD0w1iEdTJaerrQ9m7ve1o0AZC_cCxj30QmiPewB3bSRkofuwu34aDE54vyddY/exec" method="POST">
         <div class="form-row">
           <input type="email" name="email" placeholder="Tu correo electrónico..." required />
           <button type="submit" class="btn btn-gold">Avisadme</button>
@@ -835,7 +889,7 @@
       }
 
       grid.innerHTML = filtered.map(function (v) {
-        const safeTitle = String(v.title).replace(/"/g, "&quot;");
+        const safeTitle = String(v.title).replace(/"/g, """);
         const tagText = CATEGORY_LABELS[v.category] || "World of Warships";
         return (
           '<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener" class="video-card">' +
