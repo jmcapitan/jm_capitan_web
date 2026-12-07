@@ -761,7 +761,7 @@
     }
 
     function classifyByKeywords(title, description) {
-      const text = ` ${normStr(title)} ${normStr(description)} `;
+      const text = " " + normStr(title) + " " + normStr(description) + " ";
       for (const category of PLAYLIST_PRIORITY) {
         const words = FALLBACK_KEYWORDS[category] || [];
         for (const word of words) {
@@ -774,7 +774,7 @@
     }
 
     function matchCategoryFromPlaylistTitle(playlistTitle) {
-      const normTitle = ` ${normStr(playlistTitle)} `;
+      const normTitle = " " + normStr(playlistTitle) + " ";
       for (const category of PLAYLIST_PRIORITY) {
         const matchers = PLAYLIST_MATCHERS[category] || [];
         for (const m of matchers) {
@@ -786,20 +786,22 @@
       return null;
     }
 
-    let allVideos = FALLBACK_VIDEOS.map(v => ({
-      ...v,
-      category: classifyByKeywords(v.title, v.description)
-    }));
+    let allVideos = FALLBACK_VIDEOS.map(function (v) {
+      return Object.assign({}, v, { category: classifyByKeywords(v.title, v.description) });
+    });
     let currentCategory = "todos";
     let searchQuery = "";
     let showThumbnails = false;
 
     function updateCounts() {
       const elTodos = document.getElementById("count-todos");
-      if (elTodos) elTodos.textContent = `(${allVideos.length})`;
-      ["destructores", "cruceros", "acorazados", "portaaviones", "submarinos", "guias"].forEach(cat => {
-        const el = document.getElementById(`count-${cat}`);
-        if (el) el.textContent = `(${allVideos.filter(v => v.category === cat).length})`;
+      if (elTodos) elTodos.textContent = "(" + allVideos.length + ")";
+      ["destructores", "cruceros", "acorazados", "portaaviones", "submarinos", "guias"].forEach(function (cat) {
+        const el = document.getElementById("count-" + cat);
+        if (el) {
+          const totalCat = allVideos.filter(function (v) { return v.category === cat; }).length;
+          el.textContent = "(" + totalCat + ")";
+        }
       });
     }
 
@@ -818,7 +820,7 @@
       if (summaryEl) summaryEl.style.display = "none";
       grid.classList.remove("hidden-grid");
 
-      const filtered = allVideos.filter(v => {
+      const filtered = allVideos.filter(function (v) {
         const matchesCat = currentCategory === "todos" || v.category === currentCategory;
         const matchesSearch =
           !searchQuery ||
@@ -828,30 +830,34 @@
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">No se han encontrado vídeos con ese filtro o búsqueda.</p>`;
+        grid.innerHTML = '<p style="color: var(--text-muted); grid-column: 1 / -1;">No se han encontrado vídeos con ese filtro o búsqueda.</p>';
         return;
       }
 
-      grid.innerHTML = filtered.map(v => `
-        <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" class="video-card">
-          <div class="thumb-wrap">
-            <img src="${v.thumb}" alt="${String(v.title).replace(/"/g, """)}" loading="lazy" />
-            <span class="ship-tag">${CATEGORY_LABELS[v.category] || "World of Warships"}</span>
-          </div>
-          <div class="video-info">
-            <h3 class="video-title">${v.title}</h3>
-            <div class="video-meta">
-              <span>📅 ${v.date}</span>
-              <span style="color: var(--accent-gold); font-weight:700;">Ver en YouTube →</span>
-            </div>
-          </div>
-        </a>
-      `).join("");
+      grid.innerHTML = filtered.map(function (v) {
+        const safeTitle = String(v.title).replace(/"/g, "&quot;");
+        const tagText = CATEGORY_LABELS[v.category] || "World of Warships";
+        return (
+          '<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener" class="video-card">' +
+            '<div class="thumb-wrap">' +
+              '<img src="' + v.thumb + '" alt="' + safeTitle + '" loading="lazy" />' +
+              '<span class="ship-tag">' + tagText + '</span>' +
+            '</div>' +
+            '<div class="video-info">' +
+              '<h3 class="video-title">' + v.title + '</h3>' +
+              '<div class="video-meta">' +
+                '<span>📅 ' + v.date + '</span>' +
+                '<span style="color: var(--accent-gold); font-weight:700;">Ver en YouTube →</span>' +
+              '</div>' +
+            '</div>' +
+          '</a>'
+        );
+      }).join("");
     }
 
     window.verClase = function (cat) {
       currentCategory = cat || "todos";
-      document.querySelectorAll("#category-tabs .tab-btn").forEach(btn => {
+      document.querySelectorAll("#category-tabs .tab-btn").forEach(function (btn) {
         btn.classList.toggle("active", btn.getAttribute("data-cat") === currentCategory);
       });
       showThumbnails = true;
@@ -862,7 +868,7 @@
       searchQuery = normStr(val).trim();
       if (searchQuery.length > 0) {
         currentCategory = "todos";
-        document.querySelectorAll("#category-tabs .tab-btn").forEach(btn => {
+        document.querySelectorAll("#category-tabs .tab-btn").forEach(function (btn) {
           btn.classList.toggle("active", btn.getAttribute("data-cat") === "todos");
         });
         showThumbnails = true;
@@ -875,7 +881,7 @@
       if (input) input.value = "";
       searchQuery = "";
       currentCategory = "todos";
-      document.querySelectorAll("#category-tabs .tab-btn").forEach(btn => {
+      document.querySelectorAll("#category-tabs .tab-btn").forEach(function (btn) {
         btn.classList.toggle("active", btn.getAttribute("data-cat") === "todos");
       });
       showThumbnails = false;
@@ -890,8 +896,8 @@
       let pageToken = "";
 
       while (ids.size < MAX_VIDEOS) {
-        const tokenParam = pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : "";
-        const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${encodeURIComponent(playlistId)}&maxResults=50${tokenParam}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
+        const tokenParam = pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : "";
+        const url = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=" + encodeURIComponent(playlistId) + "&maxResults=50" + tokenParam + "&key=" + encodeURIComponent(YOUTUBE_API_KEY);
         const res = await fetch(url);
         if (!res.ok) break;
         const data = await res.json();
@@ -899,7 +905,7 @@
 
         for (const item of data.items) {
           const sn = item.snippet || {};
-          const vidId = sn.resourceId?.videoId;
+          const vidId = sn.resourceId && sn.resourceId.videoId;
           if (!vidId || sn.title === "Private video" || sn.title === "Deleted video") continue;
           ids.add(vidId);
         }
@@ -913,7 +919,7 @@
 
     async function fetchChannelPlaylistsMap() {
       const categoryToVideoIds = {};
-      PLAYLIST_PRIORITY.forEach(cat => {
+      PLAYLIST_PRIORITY.forEach(function (cat) {
         categoryToVideoIds[cat] = new Set();
       });
 
@@ -921,15 +927,15 @@
       const matchedPlaylists = [];
 
       while (true) {
-        const tokenParam = pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : "";
-        const url = `https://www.googleapis.com/youtube/v3/playlists?part=snippet&channelId=${encodeURIComponent(CHANNEL_ID)}&maxResults=50${tokenParam}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
+        const tokenParam = pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : "";
+        const url = "https://www.googleapis.com/youtube/v3/playlists?part=snippet&channelId=" + encodeURIComponent(CHANNEL_ID) + "&maxResults=50" + tokenParam + "&key=" + encodeURIComponent(YOUTUBE_API_KEY);
         const res = await fetch(url);
         if (!res.ok) break;
         const data = await res.json();
         if (!data.items || data.items.length === 0) break;
 
         for (const pl of data.items) {
-          const plTitle = pl.snippet?.title || "";
+          const plTitle = (pl.snippet && pl.snippet.title) || "";
           const cat = matchCategoryFromPlaylistTitle(plTitle);
           if (cat) {
             matchedPlaylists.push({ id: pl.id, category: cat });
@@ -942,7 +948,7 @@
 
       for (const pl of matchedPlaylists) {
         const ids = await fetchAllPlaylistVideoIds(pl.id);
-        ids.forEach(id => categoryToVideoIds[pl.category].add(id));
+        ids.forEach(function (id) { categoryToVideoIds[pl.category].add(id); });
       }
 
       return categoryToVideoIds;
@@ -954,18 +960,19 @@
       if (!YOUTUBE_API_KEY) return;
 
       try {
-        const chRes = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${encodeURIComponent(CHANNEL_ID)}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`);
+        const chUrl = "https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=" + encodeURIComponent(CHANNEL_ID) + "&key=" + encodeURIComponent(YOUTUBE_API_KEY);
+        const chRes = await fetch(chUrl);
         if (!chRes.ok) throw new Error("Error al consultar el canal");
         const chData = await chRes.json();
-        const uploadsId = chData?.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+        const uploadsId = chData && chData.items && chData.items[0] && chData.items[0].contentDetails && chData.items[0].contentDetails.relatedPlaylists && chData.items[0].contentDetails.relatedPlaylists.uploads;
         if (!uploadsId) throw new Error("No se encontró la lista de subidas");
 
         let fetched = [];
         let nextPageToken = "";
 
         while (fetched.length < MAX_VIDEOS) {
-          const tokenParam = nextPageToken ? `&pageToken=${encodeURIComponent(nextPageToken)}` : "";
-          const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${encodeURIComponent(uploadsId)}&maxResults=50${tokenParam}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
+          const tokenParam = nextPageToken ? "&pageToken=" + encodeURIComponent(nextPageToken) : "";
+          const url = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=" + encodeURIComponent(uploadsId) + "&maxResults=50" + tokenParam + "&key=" + encodeURIComponent(YOUTUBE_API_KEY);
           const res = await fetch(url);
           if (!res.ok) throw new Error("Error al cargar vídeos");
           const data = await res.json();
@@ -973,15 +980,19 @@
 
           for (const item of data.items) {
             const sn = item.snippet || {};
-            const vidId = sn.resourceId?.videoId;
+            const vidId = sn.resourceId && sn.resourceId.videoId;
             if (!vidId || sn.title === "Private video" || sn.title === "Deleted video") continue;
+
+            const thumbUrl = (sn.thumbnails && sn.thumbnails.high && sn.thumbnails.high.url) ||
+              (sn.thumbnails && sn.thumbnails.medium && sn.thumbnails.medium.url) ||
+              ("https://i.ytimg.com/vi/" + vidId + "/hqdefault.jpg");
 
             fetched.push({
               id: vidId,
               title: sn.title || "Vídeo sin título",
               description: sn.description || "",
               date: (sn.publishedAt || "").slice(0, 10),
-              thumb: sn.thumbnails?.high?.url || sn.thumbnails?.medium?.url || `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`,
+              thumb: thumbUrl,
               category: "otros"
             });
           }
@@ -993,7 +1004,7 @@
         if (fetched.length > 0) {
           const playlistMap = await fetchChannelPlaylistsMap();
 
-          allVideos = fetched.map(v => {
+          allVideos = fetched.map(function (v) {
             let assignedCat = null;
             for (const cat of PLAYLIST_PRIORITY) {
               if (playlistMap[cat] && playlistMap[cat].has(v.id)) {
@@ -1004,18 +1015,17 @@
             if (!assignedCat) {
               assignedCat = classifyByKeywords(v.title, v.description);
             }
-            return { ...v, category: assignedCat };
+            return Object.assign({}, v, { category: assignedCat });
           });
 
           const iframe = document.getElementById("featured-iframe");
           const featDate = document.getElementById("featured-date");
-          if (iframe) iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(allVideos[0].id)}`;
-          if (featDate) featDate.textContent = `Publicado: ${allVideos[0].date}`;
+          if (iframe) iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(allVideos[0].id);
+          if (featDate) featDate.textContent = "Publicado: " + allVideos[0].date;
           if (summaryEl) {
-            summaryEl.innerHTML = `
-              <span><strong>${allVideos.length} vídeos cargados</strong> según tus listas de YouTube (miniaturas ocultas al iniciar).</span>
-              <span>Pulsa cualquier clase o escribe un barco para mostrar las miniaturas.</span>
-            `;
+            summaryEl.innerHTML =
+              "<span><strong>" + allVideos.length + " vídeos cargados</strong> según tus listas de YouTube (miniaturas ocultas al iniciar).</span>" +
+              "<span>Pulsa cualquier clase o escribe un barco para mostrar las miniaturas.</span>";
           }
           if (statusEl) statusEl.style.display = "none";
           updateCounts();
