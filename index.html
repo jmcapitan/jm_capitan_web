@@ -260,34 +260,44 @@
     }
 
     .eco-card {
-      background: linear-gradient(180deg, rgba(14, 42, 79, 0.9) 0%, rgba(6, 20, 40, 0.94) 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(15, 44, 84, 0.92) 0%, rgba(6, 20, 40, 0.96) 100%);
       border: 1.5px solid var(--border-gold);
       border-radius: 14px;
       padding: 1.35rem 1.45rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .eco-card:hover {
       border-color: var(--accent-gold-hover);
       transform: translateY(-3px);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.6), 0 0 18px rgba(245, 184, 46, 0.2);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65), 0 0 20px rgba(245, 184, 46, 0.22);
+    }
+
+    .eco-card > *:not(.eco-watermark) {
+      position: relative;
+      z-index: 1;
     }
 
     .eco-card h3 {
       font-size: 1.15rem;
       font-weight: 800;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
       color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .eco-card p {
       font-size: 0.92rem;
       color: var(--text-main);
-      margin-bottom: 1.05rem;
+      margin-bottom: 1.1rem;
     }
 
     .eco-link {
@@ -298,6 +308,18 @@
 
     .eco-link:hover {
       text-decoration: underline;
+    }
+
+    .eco-watermark {
+      position: absolute;
+      right: 10px;
+      bottom: 6px;
+      font-size: 4.3rem;
+      line-height: 1;
+      color: rgba(148, 184, 224, 0.13);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
     }
 
     .videos-section {
@@ -612,6 +634,7 @@
         <p>Si te sirven los análisis, guías y herramientas de la web, puedes apoyar directamente la creación de nuevo contenido para la comunidad.</p>
       </div>
       <a href="https://paypal.me/jmserichol?country.x=ES&locale.x=es_ES" target="_blank" rel="noopener" class="eco-link">Apoyar vía PayPal →</a>
+      <span class="eco-watermark" aria-hidden="true">⚓</span>
     </div>
 
     <div class="eco-card">
@@ -620,6 +643,7 @@
         <p>¿Empiezas a jugar o vuelves tras un tiempo? Consigue barcos, días de cuenta premium y recompensas especiales desde el canal.</p>
       </div>
       <a href="https://warships.net/_jm_capitan" target="_blank" rel="noopener" class="eco-link">Ver enlaces de regalo en el canal →</a>
+      <span class="eco-watermark" aria-hidden="true">📦</span>
     </div>
 
     <div class="eco-card">
@@ -628,6 +652,7 @@
         <p>Únete a la tripulación en YouTube para disfrutar de insignias, emojis personalizados y ventajas exclusivas en cada directo y vídeo.</p>
       </div>
       <a href="https://www.youtube.com/channel/UCsOr-2CobIBNVVhlcLXAiJw/join" target="_blank" rel="noopener" class="eco-link">Hacerse miembro en YouTube →</a>
+      <span class="eco-watermark" aria-hidden="true">🎖️</span>
     </div>
   </section>
 
@@ -885,7 +910,7 @@
       }
 
       grid.innerHTML = filtered.map(function (v) {
-       const safeTitle = String(v.title).split(String.fromCharCode(34)).join("&quot;");
+        const safeTitle = String(v.title).split(String.fromCharCode(34)).join(""");
         const tagText = CATEGORY_LABELS[v.category] || "World of Warships";
         return (
           '<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener" class="video-card">' +
