@@ -880,7 +880,7 @@
       }
 
       grid.innerHTML = filtered.map(function (v) {
-        const safeTitle = String(v.title).replace(/\"/g, """);
+        const safeTitle = String(v.title).replace(/\"/g, "&quot;");
         const tagText = CATEGORY_LABELS[v.category] || "World of Warships";
         return (
           '<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener" class="video-card">' +
